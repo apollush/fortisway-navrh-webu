@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=b38cf7e6">
+<link rel="stylesheet" href="style.css?v=a78797d9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":"https://www.fortisway.sk/#firma","name":"FortisWay","description":"Štúdio masáží, red light terapie a relaxu v Nitre.","url":"https://www.fortisway.sk/","telephone":"+421904788001","image":"https://www.fortisway.sk/img/w-studio-fialove.webp","logo":"https://www.fortisway.sk/img/logo-280.png","address":{"@type":"PostalAddress","streetAddress":"Široká 24","addressLocality":"Nitra","postalCode":"949 05","addressCountry":"SK"},"geo":{"@type":"GeoCoordinates","latitude":48.288047,"longitude":18.0881562},"priceRange":"45 € – 100 €","sameAs":["https://www.facebook.com/profile.php?id=61591265888689","https://www.instagram.com/fortisway_studio/"]}</script>
 </head>
 <body>
@@ -30,12 +30,23 @@
       <a class="tel" href="tel:+421904788001">☎ +421 904 788 001</a>
       <a class="btn btn--zelene" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
     </div>
+    <a class="hlavicka__tel" href="tel:+421904788001" aria-label="Zavolať +421 904 788 001"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></a>
     <details class="mobil-menu">
-      <summary aria-label="Menu">Menu ☰</summary>
+      <summary aria-label="Menu"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span><span class="mobil-menu__txt">Menu</span></summary>
       <div class="mobil-menu__panel">
-        <a href="masaze.html">Masáže</a><a href="cennik.html">Cenník</a><a href="darcekove-poukazky.html">Poukážky</a><a href="index.html#galeria">Galéria</a><a href="index.html#recenzie">Recenzie</a><a href="o-nas.html">O mne</a><a href="kontakt.html">Kontakt</a>
-        <a href="tel:+421904788001">☎ +421 904 788 001</a>
-        <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
+        <p class="mobil-menu__nadpis">Masáže a procedúry</p>
+        <div class="mobil-menu__procedury">
+          <a href="celotelova-masaz.html"><span>Celotelová masáž</span><small>100 € · 120 min</small></a><a href="masaz-tvare.html"><span>Masáž tváre s ošetrením pleti</span><small>od 45 € · 60 / 90 min</small></a><a href="masaz-hlavy-a-sije.html"><span>Masáž hlavy, tváre a šije</span><small>od 45 € · 60 / 90 min</small></a><a href="regeneracna-masaz.html"><span>Regeneračná masáž s červeným svetlom</span><small>od 45 € · 60 / 90 min</small></a><a href="maderoterapia.html"><span>Maderoterapia tela a tváre</span><small>45 € · 70 min</small></a><a href="red-light-terapia.html"><span>Red light terapia</span><small>0,90 € / min · do 20 min</small></a>
+        </div>
+        <p class="mobil-menu__nadpis">Ďalej na stránke</p>
+        <div class="mobil-menu__odkazy">
+          <a href="masaze.html">Všetky masáže</a><a href="cennik.html">Cenník</a><a href="darcekove-poukazky.html">Poukážky</a><a href="index.html#galeria">Galéria</a><a href="index.html#recenzie">Recenzie</a><a href="o-nas.html">O mne</a><a href="kontakt.html">Kontakt</a>
+        </div>
+        <div class="mobil-menu__akcie">
+          <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
+          <a class="btn btn--obrys" href="tel:+421904788001"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg> +421 904 788 001</a>
+        </div>
+        <p class="mobil-menu__adresa">Široká 24, Horné Krškany, Nitra · parkovanie zadarmo</p>
       </div>
     </details>
   </div>
@@ -47,15 +58,15 @@
     <source src="video/studio-hero.mp4" type="video/mp4">
   </video>
   <div class="hero__obsah">
-    <p class="hero__miesto">Štúdio masáží a regenerácie v Nitre</p>
+    <p class="hero__miesto"><span class="hero__hviezdy" aria-hidden="true">★★★★★</span> 5,0 na Google · Nitra</p>
     <h1>Masáže v Nitre, ktoré spájajú dotyk, svetlo a vibrácie</h1>
-    <p class="hero__podnadpis">Masáž tváre, relaxačná, regeneračná aj celotelová — vždy s red light terapiou. Štúdio len pre vás.</p>
-    <div class="tlacidla">
-      <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
+    <p class="hero__podnadpis">Masáž, red light terapia a vibrácie v jednej procedúre. Štúdio len pre vás.</p>
+    <div class="tlacidla hero__cta">
+      <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia id="hero-cta">Rezervovať termín</a>
       <a class="btn btn--obrys btn--obrys-biele" href="cennik.html">Cenník od 45 €</a>
     </div>
     <a class="hero__video-btn" href="#prehliadka" data-prehrat="video-prehliadka"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span> Pozrite si štúdio · 58 s</a>
-    <div class="hero__fakty"><span>5,0 ★ na Google</span><span>Široká 24, Horné Krškany</span><span>Parkovanie zadarmo</span></div>
+    <div class="hero__fakty"><span>Široká 24, Horné Krškany</span><span>Parkovanie zadarmo</span><span>Aj večer</span></div>
   </div>
 </section>
 
@@ -273,15 +284,17 @@
   <div class="lightbox__nahlady"><button type="button" data-lb-ide="0" aria-label="Ošetrovňa s masážnym lôžkom vo fialovom svetle"><img src="img/w-studio-fialove.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="1" aria-label="Krištáľová miska a sviečky"><img src="img/w-zatisie-sviecky.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="2" aria-label="Red light terapia na lôžku"><img src="img/w-red-light-telo.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="3" aria-label="Stolík s čajom na chvíľu po procedúre"><img src="img/w-stolik-caj.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="4" aria-label="Rastliny a teplé svetlo v štúdiu"><img src="img/w-studio-rastliny.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="5" aria-label="Terapeutka s krištáľovou spievajúcou miskou"><img src="img/w-terapeutka-misa.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="6" aria-label="Prehliadka štúdia · 58 s"><img src="video/prehliadka-studia.jpg" alt="" loading="lazy"></button><button type="button" data-lb-ide="7" aria-label="Lôžko pripravené na procedúru"><img src="img/w-studio-lehatko.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="8" aria-label="Masáž tváre"><img src="img/w-masaz-tvare-terapeutka.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="9" aria-label="Drevené nástroje na maderoterapiu"><img src="img/w-maderoterapia-nastroje.webp" alt="" loading="lazy"></button><button type="button" data-lb-ide="10" aria-label="Lôžko pod panelom červeného svetla"><img src="img/w-red-light-lozko.webp" alt="" loading="lazy"></button></div>
 </dialog>
 
-<section class="sekcia sekcia--biela">
-  <div class="wrap dva dva--video">
-    <video class="video-vertikal" controls preload="none" poster="video/co-vas-caka.jpg" playsinline>
+
+<section class="sekcia sekcia--biela caka-sekcia">
+  <div class="wrap caka">
+    <div class="caka__hlava">
+      <h2>Čo vás čaká na procedúre</h2>
+      <p>Za minútu a pol vám ukážem, ako návšteva prebieha.</p>
+    </div>
+    <video class="video-vertikal caka__video" controls preload="none" poster="video/co-vas-caka.jpg" playsinline>
       <source src="video/co-vas-caka.mp4" type="video/mp4">
     </video>
-    <div>
-
-      <h2>Čo vás čaká na procedúre</h2>
-      <p class="perex" style="margin-left:0">Za minútu a pol vám ukážem, ako návšteva prebieha.</p>
+    <div class="caka__kroky">
       <ol class="kroky">
         <li><div><strong>Krátky rozhovor</strong><span>Čo vás trápi a čo od návštevy čakáte.</span></div></li>
         <li><div><strong>Red light terapia</strong><span>Svetlo nastavené podľa vášho cieľa.</span></div></li>
@@ -473,9 +486,9 @@
   </div>
 </footer>
 <div class="mobil-lista">
-  <a class="btn btn--obrys" href="tel:+421904788001">☎ Zavolať</a>
-  <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
+  <a class="btn btn--obrys" href="tel:+421904788001"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span>Zavolať</span></a>
+  <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Rezervovať termín</span></a>
 </div>
-<script src="app.js?v=c68e2236" defer></script>
+<script src="app.js?v=8e2261b5" defer></script>
 </body>
 </html>

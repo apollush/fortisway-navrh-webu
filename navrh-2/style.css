@@ -677,3 +677,117 @@ a[href^="tel:"] { white-space: nowrap; }
   .hero:not(.hero--maly) { min-height: calc(100svh - 68px - 72px); }
   .hero:not(.hero--maly) .hero__obsah { padding-top: 36px; padding-bottom: 28px; }
 }
+
+/* ═══ Mobil-first doladenie: hlavička, menu, úvod, CTA, procedúry ═══ */
+.hlavicka__tel { display: none; }
+.caka { display: grid; grid-template-columns: 340px 1fr; grid-template-areas: "video hlava" "video kroky"; gap: 8px clamp(28px, 5vw, 64px); align-items: start; }
+.caka__hlava { grid-area: hlava; align-self: end; }
+.caka__hlava p { color: var(--text-2); font-size: 1.08rem; }
+.caka__video { grid-area: video; }
+.caka__kroky { grid-area: kroky; }
+.hero__hviezdy { color: #f6c453; letter-spacing: 1px; margin-right: 4px; }
+
+/* prepínač procedúr (podstránky) */
+.prepinac { background: #fff; border-bottom: 1px solid var(--ciara); }
+.prepinac__pas { max-width: var(--max); margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.prepinac__pas::-webkit-scrollbar { display: none; }
+.prepinac a { flex: 0 0 auto; text-decoration: none; color: var(--text); font-size: .92rem; font-weight: 500; padding: 8px 14px; border: 1.5px solid var(--ciara); border-radius: 30px; white-space: nowrap; min-height: 40px; display: inline-flex; align-items: center; }
+.prepinac a:hover { border-color: var(--olivova); }
+.prepinac a[aria-current="page"] { background: var(--olivova); border-color: var(--olivova); color: #fff; }
+
+@media (max-width: 1120px) {
+  .hlavicka .wrap { gap: 6px; }
+  .hlavicka__tel { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; color: var(--text); }
+  .hlavicka__tel .ikona { width: 22px; height: 22px; color: var(--text); }
+  .mobil-menu { margin-left: 0; }
+  .mobil-menu summary { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; border-radius: 30px; background: var(--krem); font-weight: 600; font-size: .92rem; }
+  .hamburger { position: relative; width: 18px; height: 12px; display: inline-block; }
+  .hamburger i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--text); transition: transform .25s, opacity .2s, top .25s; }
+  .hamburger i:nth-child(1) { top: 0; } .hamburger i:nth-child(2) { top: 5px; } .hamburger i:nth-child(3) { top: 10px; }
+  .mobil-menu[open] .hamburger i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .mobil-menu[open] .hamburger i:nth-child(2) { opacity: 0; }
+  .mobil-menu[open] .hamburger i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+  .mobil-menu__panel { position: fixed; top: var(--vyska-hlavicky, 68px); left: 0; right: 0; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--krem); border: 0; box-shadow: none; padding: 18px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .mobil-menu__panel a { border: 0; }
+  .mobil-menu__nadpis { font-size: .8rem; font-weight: 600; color: var(--text-2); margin: 6px 0 10px; letter-spacing: .02em; }
+  .mobil-menu__procedury { display: grid; gap: 8px; margin-bottom: 22px; }
+  .mobil-menu__procedury a { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 13px 16px; min-height: 52px; color: var(--text); text-decoration: none; }
+  .mobil-menu__procedury span { font-family: Fraunces, Georgia, serif; font-size: 1.08rem; line-height: 1.25; }
+  .mobil-menu__procedury small { color: var(--text-2); font-size: .82rem; white-space: nowrap; }
+  .mobil-menu__procedury a[aria-current="page"] { outline: 2px solid var(--olivova); }
+  .mobil-menu__odkazy { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+  .mobil-menu__odkazy a { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--ciara) !important; color: var(--text); text-decoration: none; font-weight: 500; background: transparent; }
+  .mobil-menu__odkazy a[aria-current="page"] { border-color: var(--olivova) !important; color: var(--olivova); }
+  .mobil-menu__akcie { display: grid; gap: 10px; }
+  .mobil-menu__akcie .btn { margin: 0; width: 100%; padding: 13px; border-radius: 14px; }
+  .mobil-menu__akcie .btn--obrys { border: 1.5px solid var(--text) !important; }
+  .mobil-menu__akcie .ikona { width: 18px; height: 18px; color: currentColor; }
+  .mobil-menu__adresa { text-align: center; color: var(--text-2); font-size: .85rem; margin: 16px 0 0; }
+  html.menu-otvorene { overflow: hidden; }
+  html.menu-otvorene .mobil-lista { display: none; }
+}
+
+@media (max-width: 760px) {
+  /* spodná lišta: tenšia, menšie tlačidlá */
+  .mobil-lista { grid-template-columns: auto 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); backdrop-filter: blur(8px); transition: transform .3s ease; }
+  .mobil-lista .btn { padding: 9px 16px; border-radius: 30px; font-size: .9rem; gap: 6px; min-height: 42px; }
+  .mobil-lista .btn--obrys { border-width: 1.5px; }
+  .mobil-lista .ikona { width: 17px; height: 17px; color: currentColor; }
+  .mobil-lista--skryta { transform: translateY(110%); }
+  body { padding-bottom: 64px; }
+}
+
+@media (max-width: 700px) {
+  .hlavicka .wrap { height: 60px; }
+  .logo img { height: 36px; }
+  html { scroll-padding-top: 72px; }
+
+  /* úvod: stručný, čitateľný, menšie CTA vedľa seba */
+  .hero:not(.hero--maly) { min-height: calc(100svh - 60px); }
+  .hero:not(.hero--maly) .hero__obsah { padding: 32px 20px 30px; }
+  .hero__miesto { font-size: .88rem; margin-bottom: .8em; }
+  .hero h1 { font-size: 2.05rem; line-height: 1.12; margin-bottom: .45em; }
+  .hero__podnadpis { font-size: 1rem; line-height: 1.5; margin-bottom: 1.3em; font-weight: 400; }
+  .hero .tlacidla { flex-wrap: nowrap; gap: 8px; }
+  .hero .tlacidla .btn { width: auto; flex: 1 1 auto; padding: 11px 14px; font-size: .92rem; white-space: nowrap; }
+  .hero__video-btn { margin-top: 1.1em; font-size: .92rem; }
+  .hero__fakty { margin-top: 1.4em; font-size: .82rem; gap: 4px 14px; }
+
+  /* menšie CTA aj inde */
+  .btn--hlavne { padding: 12px 24px; }
+  .btn--obrys { padding: 11px 22px; }
+
+  /* čo vás čaká: nadpis → video → kroky */
+  .caka { grid-template-columns: 1fr; grid-template-areas: "hlava" "video" "kroky"; gap: 18px; }
+  .caka__hlava h2 { margin-bottom: .2em; }
+  .caka__video { max-width: 260px; margin: 0 auto; }
+
+  /* karty procedúr: čitateľnejšie */
+  .karta { grid-template-columns: 112px 1fr; }
+  .karta h3 { font-size: 1.2rem; line-height: 1.2; }
+  .karta p { font-size: .92rem; color: #4d464a; }
+  .karta__program { font-size: .76rem; color: var(--olivova); }
+  .karta__viac { font-size: .9rem; }
+
+  /* podstránka procedúry: kompaktný úvod */
+  .hero--maly { min-height: 0; }
+  .hero--maly .hero__obsah { padding: 28px 20px 26px; }
+  .hero--maly h1 { font-size: 1.85rem; }
+  .drobky { font-size: .8rem; margin-bottom: .8em; }
+  .prepinac__pas { padding: 8px 16px; }
+  .prepinac a { font-size: .86rem; padding: 7px 12px; min-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .mobil-lista, .hamburger i { transition: none; } }
+@media (max-width: 1120px) {
+  /* backdrop-filter by z hlavičky urobil „rám“ pre pevný panel menu */
+  .hlavicka { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+}
+@media (max-width: 1120px) {
+  .mobil-menu__akcie .btn { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .mobil-menu__odkazy a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  /* na podstránke procedúry je rezervácia hneď pod úvodom v cenovke a v spodnej lište */
+  .prepinac + .hero--maly .tlacidla { display: none; }
+  .prepinac + .hero--maly .fakty { margin-bottom: 0; }
+}

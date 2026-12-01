@@ -193,3 +193,32 @@ if (location.hash.length > 1) {
     if (Math.abs(dx) > 50) ukaz(i + (dx < 0 ? 1 : -1));
   });
 })();
+
+// Mobilné menu: celoobrazovkový panel pod hlavičkou, zablokuje posúvanie stránky.
+(() => {
+  const menu = document.querySelector('.mobil-menu');
+  const hlavicka = document.querySelector('.hlavicka');
+  if (!menu || !hlavicka) return;
+  const nastavVysku = () => document.documentElement.style.setProperty('--vyska-hlavicky', `${hlavicka.getBoundingClientRect().bottom}px`);
+  menu.addEventListener('toggle', () => {
+    nastavVysku();
+    document.documentElement.classList.toggle('menu-otvorene', menu.open);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) menu.open = false; });
+  menu.querySelectorAll('.mobil-menu__panel a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+})();
+
+// Spodná lišta Zavolať / Rezervovať: na úvodnej stránke sa ukáže, až keď zmiznú tlačidlá v úvode.
+(() => {
+  const lista = document.querySelector('.mobil-lista');
+  const cta = document.getElementById('hero-cta');
+  if (!lista || !cta || !('IntersectionObserver' in window)) return;
+  lista.classList.add('mobil-lista--skryta');
+  new IntersectionObserver(([z]) => lista.classList.toggle('mobil-lista--skryta', z.isIntersecting)).observe(cta);
+})();
+
+// Prepínač procedúr: aktuálna procedúra je vždy viditeľná.
+document.querySelectorAll('.prepinac__pas').forEach((pas) => {
+  const a = pas.querySelector('[aria-current]');
+  if (a) pas.scrollLeft = a.offsetLeft - (pas.clientWidth - a.offsetWidth) / 2;
+});
