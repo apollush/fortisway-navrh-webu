@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=c9222525">
+<link rel="stylesheet" href="style.css?v=9b2866d2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":"https://www.fortisway.sk/#firma","name":"FortisWay","description":"Štúdio masáží, red light terapie a relaxu v Nitre.","url":"https://www.fortisway.sk/","telephone":"+421904788001","image":"https://www.fortisway.sk/img/w-studio-fialove.webp","logo":"https://www.fortisway.sk/img/logo-280.png","address":{"@type":"PostalAddress","streetAddress":"Široká 24","addressLocality":"Nitra","postalCode":"949 05","addressCountry":"SK"},"geo":{"@type":"GeoCoordinates","latitude":48.288047,"longitude":18.0881562},"priceRange":"45 € – 100 €","sameAs":["https://www.facebook.com/profile.php?id=61591265888689","https://www.instagram.com/fortisway_studio/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Cenník FortisWay","url":"https://www.fortisway.sk/cennik/","itemListElement":[{"@type":"Offer","price":100,"priceCurrency":"EUR","name":"Celotelová masáž 120 min","url":"https://www.fortisway.sk/celotelova-masaz/","itemOffered":{"@type":"Service","name":"Celotelová masáž"}},{"@type":"Offer","price":45,"priceCurrency":"EUR","name":"Masáž tváre s ošetrením pleti 60 min","url":"https://www.fortisway.sk/masaz-tvare/","itemOffered":{"@type":"Service","name":"Masáž tváre s ošetrením pleti"}},{"@type":"Offer","price":60,"priceCurrency":"EUR","name":"Masáž tváre s ošetrením pleti 90 min","url":"https://www.fortisway.sk/masaz-tvare/","itemOffered":{"@type":"Service","name":"Masáž tváre s ošetrením pleti"}},{"@type":"Offer","price":45,"priceCurrency":"EUR","name":"Masáž hlavy, tváre a šije 60 min","url":"https://www.fortisway.sk/masaz-hlavy-a-sije/","itemOffered":{"@type":"Service","name":"Masáž hlavy, tváre a šije"}},{"@type":"Offer","price":60,"priceCurrency":"EUR","name":"Masáž hlavy, tváre a šije 90 min","url":"https://www.fortisway.sk/masaz-hlavy-a-sije/","itemOffered":{"@type":"Service","name":"Masáž hlavy, tváre a šije"}},{"@type":"Offer","price":45,"priceCurrency":"EUR","name":"Regeneračná masáž s červeným svetlom 60 min","url":"https://www.fortisway.sk/regeneracna-masaz/","itemOffered":{"@type":"Service","name":"Regeneračná masáž s červeným svetlom"}},{"@type":"Offer","price":60,"priceCurrency":"EUR","name":"Regeneračná masáž s červeným svetlom 90 min","url":"https://www.fortisway.sk/regeneracna-masaz/","itemOffered":{"@type":"Service","name":"Regeneračná masáž s červeným svetlom"}},{"@type":"Offer","price":45,"priceCurrency":"EUR","name":"Maderoterapia tela a tváre 70 min","url":"https://www.fortisway.sk/maderoterapia/","itemOffered":{"@type":"Service","name":"Maderoterapia tela a tváre"}},{"@type":"Offer","price":9,"priceCurrency":"EUR","name":"Red light terapia 10 min","url":"https://www.fortisway.sk/red-light-terapia/","itemOffered":{"@type":"Service","name":"Red light terapia"}},{"@type":"Offer","price":18,"priceCurrency":"EUR","name":"Red light terapia 20 min","url":"https://www.fortisway.sk/red-light-terapia/","itemOffered":{"@type":"Service","name":"Red light terapia"}}]}</script>
 </head>
@@ -60,6 +60,7 @@
   <div class="dlzka">
     <h3>60 minút</h3>
     <div class="dlzka__cena">45 €</div>
+    <p class="dlzka__kratko">rýchly reset</p>
     <p>Rýchly reset cez obed alebo pravidelná návšteva, keď už viete, čo vám robí dobre.</p>
     <ul><li>masáž podľa zamerania</li><li>red light terapia</li><li>vibrácie ladičiek</li></ul>
   </div>
@@ -67,18 +68,24 @@
     <div class="dlzka__stuha">Odporúčam</div>
     <h3>90 minút</h3>
     <div class="dlzka__cena">60 €</div>
+    <p class="dlzka__kratko">ideálna prvá návšteva</p>
     <p>Najčastejšia voľba a ideálna prvá návšteva. Čas na rozhovor, svetlo aj dôkladnú masáž — nič sa nemusí uponáhľať.</p>
     <ul><li>všetko z 60 minút</li><li>o pol hodiny viac masáže</li><li>pomalý návrat pri čaji</li></ul>
     <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať 90 minút</a>
   </div>
   <div class="dlzka dlzka--premium">
     <div class="dlzka__stuha">Premium</div>
-    <h3>Celotelová 120 minút</h3>
+    <h3><span class="dlzka__dlhy">Celotelová </span>120 minút</h3>
     <div class="dlzka__cena">100 €</div>
+    <p class="dlzka__kratko">celé telo + pleť</p>
     <p>Najkompletnejší zážitok. Celé telo od chodidiel po hlavu a na záver ošetrenie pleti.</p>
     <ul><li>celotelová masáž</li><li>red light a vibrácie</li><li>ošetrenie pleti</li></ul>
     <a class="btn btn--svetle" href="celotelova-masaz.html">Pozrieť Premium</a>
   </div>
+</div>
+<div class="dlzky__cta">
+  <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať 90 minút</a>
+  <a class="dlzky__premium" href="celotelova-masaz.html">Čo obsahuje Premium?</a>
 </div></div></section>
 <section style="padding-bottom:40px"><div class="wrap"><h2 class="stred cennik-nadpis">Ceny podľa procedúry</h2>
 <div class="cennik-skupina">
