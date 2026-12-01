@@ -515,3 +515,4 @@ a.hodnotenie:hover { box-shadow: var(--tien); }
   .lightbox__sipka--vlavo { left: 8px; }
   .lightbox__sipka--vpravo { right: 8px; }
 }
+@media (max-width: 700px) { .lightbox__popis { padding: 0 20px; } }
