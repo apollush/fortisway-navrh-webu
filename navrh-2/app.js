@@ -252,3 +252,13 @@ document.querySelectorAll('.dlzky').forEach((pas) => {
   pas.addEventListener('scroll', () => requestAnimationFrame(aktualizuj), { passive: true });
   aktualizuj();
 });
+
+// Kompaktné menu: zavrie sa po ťuknutí mimo neho alebo pri posúvaní stránky.
+(() => {
+  const menu = document.querySelector('.mobil-menu');
+  if (!menu) return;
+  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  let y0 = 0;
+  menu.addEventListener('toggle', () => { y0 = scrollY; });
+  addEventListener('scroll', () => { if (menu.open && Math.abs(scrollY - y0) > 40) menu.open = false; }, { passive: true });
+})();
