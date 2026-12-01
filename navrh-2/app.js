@@ -229,3 +229,26 @@ document.querySelectorAll('.prepinac__pas').forEach((pas) => {
   const a = pas.querySelector('[aria-current]');
   if (a) pas.scrollLeft = a.offsetLeft - (pas.clientWidth - a.offsetWidth) / 2;
 });
+
+// Cenové karty na mobile: posun prstom, začína sa na odporúčaných 90 minútach, bodky ukazujú polohu.
+document.querySelectorAll('.dlzky').forEach((pas) => {
+  const body = pas.nextElementSibling?.classList.contains('dlzky__body') ? pas.nextElementSibling : null;
+  const karty = [...pas.querySelectorAll('.dlzka')];
+  if (!body || getComputedStyle(pas).overflowX !== 'auto') return;
+  karty.forEach((k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.addEventListener('click', () => pas.scrollTo({ left: k.offsetLeft - (pas.clientWidth - k.offsetWidth) / 2, behavior: 'smooth' }));
+    body.appendChild(b);
+  });
+  const aktualizuj = () => {
+    const stred = pas.scrollLeft + pas.clientWidth / 2;
+    let i = 0, min = Infinity;
+    karty.forEach((k, j) => { const d = Math.abs(k.offsetLeft + k.offsetWidth / 2 - stred); if (d < min) { min = d; i = j; } });
+    [...body.children].forEach((b, j) => b.setAttribute('aria-current', j === i));
+  };
+  const tip = pas.querySelector('.dlzka--odporucane');
+  if (tip) pas.scrollLeft = tip.offsetLeft - (pas.clientWidth - tip.offsetWidth) / 2;
+  pas.addEventListener('scroll', () => requestAnimationFrame(aktualizuj), { passive: true });
+  aktualizuj();
+});
