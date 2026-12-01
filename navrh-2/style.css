@@ -24,7 +24,7 @@ body {
   font: 400 17px/1.7 Manrope, system-ui, sans-serif; letter-spacing: .005em;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: Marcellus, Georgia, serif; line-height: 1.1; margin: 0 0 .5em; color: var(--text); }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.1; margin: 0 0 .5em; color: var(--text); }
 h1 { font-weight: 500; font-size: clamp(2.5rem, 5.8vw, 4.3rem); letter-spacing: -.005em; }
 h2 { font-weight: 500; font-size: clamp(2rem, 4vw, 2.9rem); }
 h3 { font-weight: 600; font-size: 1.5rem; }
@@ -117,7 +117,7 @@ a.karta:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(60,35,
 /* tri prvky */
 .prvky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .prvok { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: var(--r); padding: 26px; }
-.prvok__cislo { font-family: Marcellus, Georgia, serif; font-size: 2.4rem; color: var(--oranzova); font-weight: 300; }
+.prvok__cislo { font-family: Fraunces, Georgia, serif; font-size: 2.4rem; color: var(--oranzova); font-weight: 300; }
 .prvok p { color: #f1e4d4; margin: 0; font-size: .97rem; }
 @media (max-width: 800px) { .prvky { grid-template-columns: 1fr; } }
 
@@ -252,7 +252,7 @@ a.karta:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(60,35,
 
 /* pätička */
 .paticka { background: var(--text); color: #d9cfc6; padding: 60px 0 30px; font-size: .95rem; }
-.paticka h4 { color: #fff; font-family: Marcellus, Georgia, serif; font-weight: 600; font-size: 1.3rem; margin: 0 0 1em; }
+.paticka h4 { color: #fff; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.3rem; margin: 0 0 1em; }
 .paticka a { color: #d9cfc6; text-decoration: none; }
 .paticka a:hover { color: #fff; }
 .paticka__stlpce { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
@@ -380,7 +380,7 @@ h3 { font-weight: 500; font-size: 1.55rem; }
 .dlzky { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 18px; align-items: center; margin: 10px 0 34px; }
 .dlzka { position: relative; background: #fff; border: 1px solid var(--ciara); border-radius: 22px; padding: 30px 26px; }
 .dlzka h3 { font-size: 1.6rem; margin-bottom: .2em; }
-.dlzka__cena { font-family: Marcellus, Georgia, serif; font-size: 3rem; line-height: 1; margin-bottom: .4em; }
+.dlzka__cena { font-family: Fraunces, Georgia, serif; font-size: 3rem; line-height: 1; margin-bottom: .4em; }
 .dlzka p { color: var(--text-2); font-size: .97rem; }
 .dlzka ul { list-style: none; padding: 0; margin: 0 0 1.2em; font-size: .95rem; }
 .dlzka li { padding: 6px 0 6px 24px; position: relative; border-top: 1px solid var(--ciara); }
@@ -409,9 +409,10 @@ h3 { font-weight: 500; font-size: 1.55rem; }
 .hero:not(.hero--maly)::after { background: linear-gradient(180deg, rgba(25,18,8,.2) 0%, rgba(25,18,8,.05) 28%, rgba(25,18,8,.3) 60%, rgba(25,18,8,.7) 100%), radial-gradient(ellipse 55% 42% at 50% 62%, rgba(25,18,8,.38), rgba(25,18,8,0) 80%); }
 .hero h1 { font-weight: 600; }
 
-/* Písmo Marcellus: jedna hrúbka, čitateľné aj na videu, ladí s logom */
-h1, h2, h3, h4, .dlzka__cena { font-weight: 400 !important; font-synthesis: none; letter-spacing: .005em; }
-h1 { line-height: 1.12; }
-h2 { line-height: 1.15; }
-.hero h1 { text-shadow: 0 2px 24px rgba(25,18,8,.55); }
+/* Písmo Fraunces: luxusné, mäkké a čitateľné aj na videu */
+h1, h2, h3, h4 { font-weight: 500 !important; font-optical-sizing: auto; font-variation-settings: "SOFT" 30, "WONK" 0; letter-spacing: -.01em; }
+.dlzka__cena { font-weight: 400 !important; }
+h1 { line-height: 1.08; }
+h2 { line-height: 1.12; }
+.hero h1 { font-weight: 500 !important; text-shadow: 0 2px 24px rgba(25,18,8,.55); }
 .cena, .balicek__cena { font-variant-numeric: lining-nums; }

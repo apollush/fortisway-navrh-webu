@@ -44,3 +44,11 @@ document.querySelectorAll('.vyber').forEach((sekcia) => {
     });
   });
 });
+
+// Tlačidlo „Rezervovať“ pri odporúčanej procedúre ju rovno predvyplní vo formulári.
+document.querySelectorAll('[data-volba]').forEach((a) => a.addEventListener('click', () => {
+  const sel = document.querySelector('#rezervacia select[name="procedura"]');
+  if (!sel) return;
+  const o = [...sel.options].find((x) => x.text === a.dataset.volba);
+  if (o) sel.value = o.value || o.text;
+}));
