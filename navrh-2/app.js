@@ -136,3 +136,60 @@ if (location.hash.length > 1) {
   const id = decodeURIComponent(location.hash.slice(1));
   if (naSekciu(id, false)) addEventListener('load', () => naSekciu(id, false));
 }
+
+// Galéria: klik zväčší fotku; šípky, náhľady, klávesy a potiahnutie prstom listujú; video sa prehrá.
+(() => {
+  const lb = document.querySelector('dialog.lightbox');
+  const polozky = [...document.querySelectorAll('[data-galeria]')];
+  if (!lb || !polozky.length) return;
+  const media = lb.querySelector('.lightbox__media');
+  const popis = lb.querySelector('.lightbox__popis');
+  const nahlady = [...lb.querySelectorAll('[data-lb-ide]')];
+  let i = 0;
+  const ukaz = (n) => {
+    i = (n + polozky.length) % polozky.length;
+    const a = polozky[i];
+    media.innerHTML = '';
+    if (a.dataset.typ === 'video') {
+      const v = document.createElement('video');
+      v.src = a.getAttribute('href'); v.controls = true; v.playsInline = true; v.autoplay = true;
+      v.poster = a.dataset.nahlad;
+      media.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = a.getAttribute('href'); img.alt = a.dataset.popis;
+      media.appendChild(img);
+    }
+    popis.textContent = `${a.dataset.popis} · ${i + 1} / ${polozky.length}`;
+    nahlady.forEach((b, j) => b.setAttribute('aria-current', j === i));
+    nahlady[i]?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  polozky.forEach((a, n) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    lb.showModal();
+    ukaz(n);
+  }));
+  lb.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-lb-ide]');
+    if (t) { ukaz(Number(t.dataset.lbIde)); return; }
+    const b = e.target.closest('[data-lb]');
+    if (b) { if (b.dataset.lb === 'zavriet') lb.close(); else ukaz(i + Number(b.dataset.lb)); return; }
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { ukaz(i + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { ukaz(i - 1); e.preventDefault(); }
+  });
+  lb.addEventListener('close', () => {
+    media.innerHTML = '';
+    const p = polozky[i];
+    (p.offsetParent ? p : polozky[0]).focus({ preventScroll: true });
+  });
+  let x0 = null;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null || e.target.closest('.lightbox__nahlady, video')) { x0 = null; return; }
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) ukaz(i + (dx < 0 ? 1 : -1));
+  });
+})();
