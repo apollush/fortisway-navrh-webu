@@ -416,3 +416,23 @@ h1 { line-height: 1.08; }
 h2 { line-height: 1.12; }
 .hero h1 { font-weight: 500 !important; text-shadow: 0 2px 24px rgba(25,18,8,.55); }
 .cena, .balicek__cena { font-variant-numeric: lining-nums; }
+
+/* Poukážky: klikateľné hodnoty */
+.hodnoty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hodnota { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; font: inherit; color: var(--text); background: #fff; border: 1.5px solid var(--ciara); border-radius: 18px; padding: 24px 22px 18px; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.hodnota:hover { border-color: var(--olivova); transform: translateY(-2px); }
+.hodnota:focus-visible { outline: 3px solid var(--oranzova); outline-offset: 2px; }
+.hodnota[aria-checked="true"] { border: 2px solid var(--olivova); box-shadow: 0 16px 40px rgba(74,90,34,.16); background: #fbfaf3; }
+.hodnota__stitok { position: absolute; top: -12px; left: 20px; background: var(--olivova); color: #fff; font-size: .8rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
+.hodnota--premium .hodnota__stitok { background: var(--noc); color: var(--zlata-svetla); }
+.hodnota__nazov { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 1.35rem; }
+.hodnota__cena { font-family: Fraunces, Georgia, serif; font-size: 2.1rem; line-height: 1.1; }
+.hodnota__popis { color: var(--text-2); font-size: .94rem; margin-bottom: 12px; }
+.hodnota__volba { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem; color: var(--olivova); }
+.hodnota__kruh { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--olivova); display: grid; place-items: center; }
+.hodnota[aria-checked="true"] .hodnota__kruh { background: var(--olivova); box-shadow: inset 0 0 0 3px #fff; }
+.hodnoty__lista { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 22px; background: #fff; border-radius: 16px; padding: 14px 18px 14px 22px; box-shadow: var(--tien); }
+.hodnoty__lista p { margin: 0; }
+@media (max-width: 900px) { .hodnoty { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .hodnoty { grid-template-columns: 1fr; } .hodnoty__lista .btn { width: 100%; } }
+.poukazka-banner img { transform: rotate(-1.5deg); }

@@ -52,3 +52,24 @@ document.querySelectorAll('[data-volba]').forEach((a) => a.addEventListener('cli
   const o = [...sel.options].find((x) => x.text === a.dataset.volba);
   if (o) sel.value = o.value || o.text;
 }));
+
+// Poukážky: výber hodnoty kliknutím na kartu, prepojený s formulárom.
+document.querySelectorAll('.hodnoty').forEach((skupina) => {
+  const karty = [...skupina.querySelectorAll('[data-hodnota]')];
+  const sel = document.querySelector('select[name="poukazka"]');
+  const vypis = document.querySelector('[data-vybrana]');
+  const suma = document.querySelector('.suma-pole');
+  const nastav = (hod) => {
+    karty.forEach((k) => {
+      const on = k.dataset.hodnota === hod;
+      k.setAttribute('aria-checked', on);
+      k.querySelector('.hodnota__txt').textContent = on ? 'Vybrané' : 'Vybrať';
+    });
+    if (sel) sel.value = hod;
+    if (vypis) vypis.textContent = hod;
+    if (suma) suma.hidden = hod !== 'Ľubovoľná suma';
+  };
+  karty.forEach((k) => k.addEventListener('click', () => nastav(k.dataset.hodnota)));
+  if (sel) sel.addEventListener('change', () => nastav(sel.value));
+  nastav(karty.find((k) => k.getAttribute('aria-checked') === 'true')?.dataset.hodnota || karty[0].dataset.hodnota);
+});
