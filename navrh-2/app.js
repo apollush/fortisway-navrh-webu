@@ -73,3 +73,39 @@ document.querySelectorAll('.hodnoty').forEach((skupina) => {
   if (sel) sel.addEventListener('change', () => nastav(sel.value));
   nastav(karty.find((k) => k.getAttribute('aria-checked') === 'true')?.dataset.hodnota || karty[0].dataset.hodnota);
 });
+
+// Posúvač recenzií: šípky, bodky, potiahnutie prstom (natívny scroll so snapom).
+document.querySelectorAll('.recenzie-sekcia').forEach((sek) => {
+  const pas = sek.querySelector('.posuvnik');
+  const sipky = sek.querySelectorAll('[data-posun]');
+  const body = sek.querySelector('.posuvnik__body');
+  const karty = [...pas.children];
+  const krok = () => karty[0].getBoundingClientRect().width + parseFloat(getComputedStyle(pas).columnGap || 20);
+  const naStranu = () => Math.max(1, Math.round(pas.clientWidth / krok()));
+  const kresliBody = () => {
+    const stran = Math.ceil(karty.length / naStranu());
+    body.innerHTML = '';
+    if (stran < 2) return;
+    for (let i = 0; i < stran; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.addEventListener('click', () => pas.scrollTo({ left: i * naStranu() * krok() }));
+      body.appendChild(b);
+    }
+  };
+  const aktualizuj = () => {
+    const max = pas.scrollWidth - pas.clientWidth - 2;
+    sipky[0].disabled = pas.scrollLeft <= 2;
+    sipky[1].disabled = pas.scrollLeft >= max;
+    const i = Math.round(pas.scrollLeft / (naStranu() * krok()));
+    [...body.children].forEach((b, j) => b.setAttribute('aria-current', j === i || (pas.scrollLeft >= max && j === body.children.length - 1)));
+  };
+  sipky.forEach((b) => b.addEventListener('click', () => pas.scrollBy({ left: Number(b.dataset.posun) * naStranu() * krok() })));
+  pas.addEventListener('scroll', () => requestAnimationFrame(aktualizuj), { passive: true });
+  pas.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { pas.scrollBy({ left: krok() }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { pas.scrollBy({ left: -krok() }); e.preventDefault(); }
+  });
+  addEventListener('resize', () => { kresliBody(); aktualizuj(); });
+  kresliBody(); aktualizuj();
+});
