@@ -110,57 +110,29 @@ document.querySelectorAll('.recenzie-sekcia').forEach((sek) => {
   kresliBody(); aktualizuj();
 });
 
-// Odkaz z inej stránky (napr. /#recenzie): po načítaní posunie na sekciu,
-// aj keď sa medzitým načítali obrázky a video a stránka sa natiahla.
-if (location.hash.length > 1) {
-  const ciel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (ciel) {
-    const posun = () => ciel.scrollIntoView({ behavior: 'instant', block: 'start' });
-    posun();
-    addEventListener('load', posun);
+// Odkazy na sekcie (Galéria, Recenzie…):
+// – na tej istej stránke len plynulo posunú, bez nového načítania stránky,
+// – z inej stránky posunú po načítaní a fotky v cieľovej sekcii načítajú hneď.
+const cesta = (p) => p.replace(/index\.html$/, '');
+const naSekciu = (id, plynulo) => {
+  const ciel = document.getElementById(id);
+  if (!ciel) return false;
+  ciel.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  ciel.scrollIntoView({ behavior: plynulo ? 'smooth' : 'instant', block: 'start' });
+  return true;
+};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href*="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || cesta(url.pathname) !== cesta(location.pathname) || url.hash.length < 2) return;
+  if (naSekciu(decodeURIComponent(url.hash.slice(1)), true)) {
+    e.preventDefault();
+    history.replaceState(null, '', url.hash);
+    a.closest('details')?.removeAttribute('open');
   }
+});
+if (location.hash.length > 1) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (naSekciu(id, false)) addEventListener('load', () => naSekciu(id, false));
 }
-
-// Galéria: klik zväčší fotku, šípky/klávesy/potiahnutie prstom listujú, video sa prehrá.
-(() => {
-  const lb = document.querySelector('dialog.lightbox');
-  const polozky = [...document.querySelectorAll('[data-galeria]')];
-  if (!lb || !polozky.length) return;
-  const media = lb.querySelector('.lightbox__media');
-  const popis = lb.querySelector('.lightbox__popis');
-  let i = 0;
-  const ukaz = (n) => {
-    i = (n + polozky.length) % polozky.length;
-    const a = polozky[i];
-    media.innerHTML = '';
-    if (a.dataset.typ === 'video') {
-      const v = document.createElement('video');
-      v.src = a.getAttribute('href'); v.controls = true; v.playsInline = true; v.autoplay = true;
-      v.poster = a.querySelector('img').getAttribute('src');
-      media.appendChild(v);
-    } else {
-      const img = document.createElement('img');
-      img.src = a.getAttribute('href'); img.alt = a.querySelector('img').alt;
-      media.appendChild(img);
-    }
-    popis.textContent = `${a.dataset.popis} · ${i + 1} / ${polozky.length}`;
-  };
-  polozky.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); ukaz(n); lb.showModal(); }));
-  lb.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-lb]');
-    if (b) { b.dataset.lb === 'zavriet' ? lb.close() : ukaz(i + Number(b.dataset.lb)); return; }
-    if (e.target === lb) lb.close();
-  });
-  lb.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') ukaz(i + 1);
-    if (e.key === 'ArrowLeft') ukaz(i - 1);
-  });
-  lb.addEventListener('close', () => { media.innerHTML = ''; polozky[i].focus(); });
-  let x0 = null;
-  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) ukaz(i + (dx < 0 ? 1 : -1));
-  });
-})();
