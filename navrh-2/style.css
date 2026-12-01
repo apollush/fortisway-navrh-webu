@@ -436,3 +436,6 @@ h2 { line-height: 1.12; }
 @media (max-width: 900px) { .hodnoty { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .hodnoty { grid-template-columns: 1fr; } .hodnoty__lista .btn { width: 100%; } }
 .poukazka-banner img { transform: rotate(-1.5deg); }
+a.hodnotenie { color: var(--text); text-decoration: none; }
+a.hodnotenie:hover { box-shadow: var(--tien); }
+.recenzie { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
