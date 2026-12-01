@@ -1,0 +1,46 @@
+// Prototyp: formuláre sa neodosielajú, len ukážu potvrdenie.
+document.querySelectorAll('form[data-prototyp]').forEach((f) => {
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    f.querySelector('.formular__ok').style.display = 'block';
+  });
+});
+// Zavrie mobilné menu po kliknutí na odkaz.
+document.querySelectorAll('.mobil-menu__panel a').forEach((a) =>
+  a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+
+// Prehliadka štúdia: tlačidlo (aj v hero) posunie k videu a spustí ho so zvukom.
+document.querySelectorAll('[data-prehrat]').forEach((b) => b.addEventListener('click', (e) => {
+  const v = document.getElementById(b.dataset.prehrat);
+  if (!v) return;
+  e.preventDefault();
+  v.controls = true;
+  v.closest('.prehliadka')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  v.play().catch(() => {});
+}));
+document.querySelectorAll('.prehliadka video').forEach((v) => {
+  const s = v.closest('.prehliadka');
+  v.addEventListener('play', () => { v.controls = true; s.classList.add('hra'); });
+});
+
+// Výber procedúry (záložky): klik aj šípky na klávesnici.
+document.querySelectorAll('.vyber').forEach((sekcia) => {
+  const taby = [...sekcia.querySelectorAll('[role="tab"]')];
+  const zvol = (t) => {
+    taby.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  taby.forEach((t, i) => {
+    t.addEventListener('click', () => zvol(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = taby[(i + d + taby.length) % taby.length];
+      zvol(n); n.focus();
+    });
+  });
+});
