@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=b60f1dab">
+<link rel="stylesheet" href="style.css?v=95a05739">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":"https://www.fortisway.sk/#firma","name":"FortisWay","description":"Štúdio masáží, red light terapie a relaxu v Nitre.","url":"https://www.fortisway.sk/","telephone":"+421904788001","image":"https://www.fortisway.sk/img/w-studio-fialove.webp","logo":"https://www.fortisway.sk/img/logo-280.png","address":{"@type":"PostalAddress","streetAddress":"Široká 24","addressLocality":"Nitra","postalCode":"949 05","addressCountry":"SK"},"geo":{"@type":"GeoCoordinates","latitude":48.288047,"longitude":18.0881562},"priceRange":"45 € – 100 €","sameAs":["https://www.facebook.com/profile.php?id=61591265888689","https://www.instagram.com/fortisway_studio/"]}</script>
 </head>
 <body>
 <header class="hlavicka">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="FortisWay – domov"><img src="img/logo-280.png" alt="FortisWay" width="100" height="42"></a>
-    <nav aria-label="Hlavné menu"><ul class="menu"><li><a href="masaze.html">Masáže</a></li><li><a href="cennik.html">Cenník</a></li><li><a href="darcekove-poukazky.html">Poukážky</a></li><li><a href="index.html#recenzie">Recenzie</a></li><li><a href="o-nas.html">O mne</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+    <nav aria-label="Hlavné menu"><ul class="menu"><li><a href="masaze.html">Masáže</a></li><li><a href="cennik.html">Cenník</a></li><li><a href="darcekove-poukazky.html">Poukážky</a></li><li><a href="index.html#galeria">Galéria</a></li><li><a href="index.html#recenzie">Recenzie</a></li><li><a href="o-nas.html">O mne</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
     <div class="hlavicka__vpravo">
       <a class="tel" href="tel:+421904788001">☎ +421 904 788 001</a>
       <a class="btn btn--zelene" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
@@ -33,7 +33,7 @@
     <details class="mobil-menu">
       <summary aria-label="Menu">Menu ☰</summary>
       <div class="mobil-menu__panel">
-        <a href="masaze.html">Masáže</a><a href="cennik.html">Cenník</a><a href="darcekove-poukazky.html">Poukážky</a><a href="index.html#recenzie">Recenzie</a><a href="o-nas.html">O mne</a><a href="kontakt.html">Kontakt</a>
+        <a href="masaze.html">Masáže</a><a href="cennik.html">Cenník</a><a href="darcekove-poukazky.html">Poukážky</a><a href="index.html#galeria">Galéria</a><a href="index.html#recenzie">Recenzie</a><a href="o-nas.html">O mne</a><a href="kontakt.html">Kontakt</a>
         <a href="tel:+421904788001">☎ +421 904 788 001</a>
         <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
       </div>
@@ -257,18 +257,20 @@
   </div>
 </section>
 
-<section class="sekcia priestor">
+<section class="sekcia priestor" id="galeria">
   <div class="wrap">
-    <div class="priestor__hlava"><h2>Priestor, kde sa dá naozaj vypnúť</h2><p>Drevo, rastliny, teplé svetlo a ticho. Malé štúdio, ktoré je počas vašej návštevy len vaše.</p></div>
-    <div class="priestor__mriezka">
-      <img class="p1" src="img/w-studio-fialove.webp" alt="Ošetrovňa FortisWay s masážnym lôžkom vo fialovom svetle" loading="lazy" width="1400" height="1050">
-      <img class="p2" src="img/w-zatisie-sviecky.webp" alt="Krištáľová miska a sviečky v štúdiu" loading="lazy" width="1254" height="1254">
-      <img class="p3" src="img/w-red-light-telo.webp" alt="Red light terapia na lôžku" loading="lazy" width="1400" height="1866">
-      <img class="p4" src="img/w-stolik-caj.webp" alt="Stolík s čajom na koberci" loading="lazy" width="1254" height="1254">
-      <img class="p5" src="img/w-studio-rastliny.webp" alt="Rastliny a teplé svetlo v štúdiu" loading="lazy" width="1254" height="1254">
+    <div class="priestor__hlava"><h2>Ako to u nás vyzerá</h2><p>Drevo, rastliny, teplé svetlo a ticho. Malé štúdio, ktoré je počas vašej návštevy len vaše. Kliknite na fotku a zväčší sa.</p></div>
+    <div class="galeria">
+      <a class="galeria__polozka a" href="img/w-studio-fialove.webp" data-galeria data-popis="Ošetrovňa s masážnym lôžkom vo fialovom svetle"><img src="img/w-studio-fialove.webp" alt="Ošetrovňa s masážnym lôžkom vo fialovom svetle – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-zatisie-sviecky.webp" data-galeria data-popis="Krištáľová miska a sviečky"><img src="img/w-zatisie-sviecky.webp" alt="Krištáľová miska a sviečky – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka vysoka" href="img/w-red-light-telo.webp" data-galeria data-popis="Red light terapia na lôžku"><img src="img/w-red-light-telo.webp" alt="Red light terapia na lôžku – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-stolik-caj.webp" data-galeria data-popis="Stolík s čajom na chvíľu po procedúre"><img src="img/w-stolik-caj.webp" alt="Stolík s čajom na chvíľu po procedúre – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-studio-rastliny.webp" data-galeria data-popis="Rastliny a teplé svetlo v štúdiu"><img src="img/w-studio-rastliny.webp" alt="Rastliny a teplé svetlo v štúdiu – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-terapeutka-misa.webp" data-galeria data-popis="Terapeutka s krištáľovou spievajúcou miskou"><img src="img/w-terapeutka-misa.webp" alt="Terapeutka s krištáľovou spievajúcou miskou – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka galeria__polozka--video siroka" href="video/prehliadka-studia.mp4" data-galeria data-typ="video" data-popis="Prehliadka štúdia · 58 s"><img src="video/prehliadka-studia.jpg" alt="Prehliadka štúdia · 58 s" loading="lazy" width="1280" height="720"><span class="galeria__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Prehliadka štúdia · 58 s</span></span></a><a class="galeria__polozka " href="img/w-studio-lehatko.webp" data-galeria data-popis="Lôžko pripravené na procedúru"><img src="img/w-studio-lehatko.webp" alt="Lôžko pripravené na procedúru – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-masaz-tvare-terapeutka.webp" data-galeria data-popis="Masáž tváre"><img src="img/w-masaz-tvare-terapeutka.webp" alt="Masáž tváre – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-maderoterapia-nastroje.webp" data-galeria data-popis="Drevené nástroje na maderoterapiu"><img src="img/w-maderoterapia-nastroje.webp" alt="Drevené nástroje na maderoterapiu – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a><a class="galeria__polozka " href="img/w-red-light-lozko.webp" data-galeria data-popis="Lôžko pod panelom červeného svetla"><img src="img/w-red-light-lozko.webp" alt="Lôžko pod panelom červeného svetla – FortisWay Nitra" loading="lazy" width="1254" height="1254"></a>
     </div>
   </div>
 </section>
+<dialog class="lightbox" aria-label="Galéria FortisWay">
+  <button type="button" class="lightbox__zavriet" data-lb="zavriet" aria-label="Zavrieť galériu"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="lightbox__sipka lightbox__sipka--vlavo" data-lb="-1" aria-label="Predchádzajúca fotka"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lightbox__obsah"><div class="lightbox__media"></div><figcaption class="lightbox__popis"></figcaption></figure>
+  <button type="button" class="lightbox__sipka lightbox__sipka--vpravo" data-lb="1" aria-label="Ďalšia fotka"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
 
 <section class="sekcia sekcia--biela">
   <div class="wrap dva dva--video">
@@ -473,6 +475,6 @@
   <a class="btn btn--obrys" href="tel:+421904788001">☎ Zavolať</a>
   <a class="btn btn--hlavne" href="#rezervacia" data-rezervacia>Rezervovať termín</a>
 </div>
-<script src="app.js?v=31b11c89" defer></script>
+<script src="app.js?v=ef48a0d0" defer></script>
 </body>
 </html>

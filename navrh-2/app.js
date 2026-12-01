@@ -120,3 +120,47 @@ if (location.hash.length > 1) {
     addEventListener('load', posun);
   }
 }
+
+// Galéria: klik zväčší fotku, šípky/klávesy/potiahnutie prstom listujú, video sa prehrá.
+(() => {
+  const lb = document.querySelector('dialog.lightbox');
+  const polozky = [...document.querySelectorAll('[data-galeria]')];
+  if (!lb || !polozky.length) return;
+  const media = lb.querySelector('.lightbox__media');
+  const popis = lb.querySelector('.lightbox__popis');
+  let i = 0;
+  const ukaz = (n) => {
+    i = (n + polozky.length) % polozky.length;
+    const a = polozky[i];
+    media.innerHTML = '';
+    if (a.dataset.typ === 'video') {
+      const v = document.createElement('video');
+      v.src = a.getAttribute('href'); v.controls = true; v.playsInline = true; v.autoplay = true;
+      v.poster = a.querySelector('img').getAttribute('src');
+      media.appendChild(v);
+    } else {
+      const img = document.createElement('img');
+      img.src = a.getAttribute('href'); img.alt = a.querySelector('img').alt;
+      media.appendChild(img);
+    }
+    popis.textContent = `${a.dataset.popis} · ${i + 1} / ${polozky.length}`;
+  };
+  polozky.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); ukaz(n); lb.showModal(); }));
+  lb.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lb]');
+    if (b) { b.dataset.lb === 'zavriet' ? lb.close() : ukaz(i + Number(b.dataset.lb)); return; }
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') ukaz(i + 1);
+    if (e.key === 'ArrowLeft') ukaz(i - 1);
+  });
+  lb.addEventListener('close', () => { media.innerHTML = ''; polozky[i].focus(); });
+  let x0 = null;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) ukaz(i + (dx < 0 ? 1 : -1));
+  });
+})();
