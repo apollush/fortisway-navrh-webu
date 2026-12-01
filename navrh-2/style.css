@@ -672,3 +672,8 @@ a.hodnotenie:hover { box-shadow: var(--tien); }
   .poukazka-banner .tlacidla .btn { width: 100%; }
 }
 a[href^="tel:"] { white-space: nowrap; }
+@media (max-width: 700px) {
+  /* úvod sa zmestí nad spodnú lištu Zavolať / Rezervovať */
+  .hero:not(.hero--maly) { min-height: calc(100svh - 68px - 72px); }
+  .hero:not(.hero--maly) .hero__obsah { padding-top: 36px; padding-bottom: 28px; }
+}
