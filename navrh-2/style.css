@@ -791,3 +791,16 @@ a[href^="tel:"] { white-space: nowrap; }
   .prepinac + .hero--maly .tlacidla { display: none; }
   .prepinac + .hero--maly .fakty { margin-bottom: 0; }
 }
+
+/* Mobilné menu – jednoduchý zoznam */
+@media (max-width: 1120px) {
+  .mobil-menu__panel { display: none; flex-direction: column; padding: 8px 24px calc(24px + env(safe-area-inset-bottom)); }
+  .mobil-menu[open] .mobil-menu__panel { display: flex; }
+  .mobil-menu__zoznam { display: flex; flex-direction: column; }
+  .mobil-menu__zoznam a { display: flex; justify-content: space-between; align-items: center; padding: 16px 2px !important; border-bottom: 1px solid var(--ciara) !important; font-family: Fraunces, Georgia, serif; font-size: 1.45rem; font-weight: 500; color: var(--text); text-decoration: none; }
+  .mobil-menu__zoznam a::after { content: ""; width: 9px; height: 9px; border-right: 1.8px solid var(--text-2); border-top: 1.8px solid var(--text-2); transform: rotate(45deg); margin-right: 6px; }
+  .mobil-menu__zoznam a[aria-current="page"] { color: var(--olivova); }
+  .mobil-menu__akcie { margin-top: auto; padding-top: 28px; display: grid; gap: 4px; }
+  .mobil-menu__akcie .btn { padding: 14px; }
+  .mobil-menu__tel { text-align: center; padding: 12px !important; color: var(--text-2) !important; font-size: .95rem; border: 0 !important; }
+}
