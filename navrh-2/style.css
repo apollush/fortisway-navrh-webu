@@ -804,3 +804,4 @@ a[href^="tel:"] { white-space: nowrap; }
   .mobil-menu__akcie .btn { padding: 14px; }
   .mobil-menu__tel { text-align: center; padding: 12px !important; color: var(--text-2) !important; font-size: .95rem; border: 0 !important; }
 }
+.formular [hidden] { display: none !important; }

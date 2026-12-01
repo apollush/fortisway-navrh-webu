@@ -67,7 +67,14 @@ document.querySelectorAll('.hodnoty').forEach((skupina) => {
     });
     if (sel) sel.value = hod;
     if (vypis) vypis.textContent = hod;
-    if (suma) suma.hidden = hod !== 'Ľubovoľná suma';
+    if (suma) {
+      const ina = hod === 'Ľubovoľná suma';
+      suma.hidden = !ina;
+      const pole = suma.querySelector('input');
+      pole.disabled = !ina;
+      pole.required = ina;
+      if (!ina) pole.value = '';
+    }
   };
   karty.forEach((k) => k.addEventListener('click', () => nastav(k.dataset.hodnota)));
   if (sel) sel.addEventListener('change', () => nastav(sel.value));
