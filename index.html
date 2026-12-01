@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=d1504d44">
+<link rel="stylesheet" href="style.css?v=024d2d9a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":"https://www.fortisway.sk/#firma","name":"FortisWay","description":"Štúdio masáží, red light terapie a relaxu v Nitre.","url":"https://www.fortisway.sk/","telephone":"+421904788001","image":"https://www.fortisway.sk/img/studio-lehatko-1100.webp","logo":"https://www.fortisway.sk/img/logo-280.png","address":{"@type":"PostalAddress","streetAddress":"Široká 24","addressLocality":"Nitra","postalCode":"949 05","addressCountry":"SK"},"geo":{"@type":"GeoCoordinates","latitude":48.288047,"longitude":18.0881562},"priceRange":"45 € – 100 €","sameAs":["https://www.facebook.com/profile.php?id=61591265888689","https://www.instagram.com/fortisway_studio/"]}</script>
 </head>
 <body>
@@ -55,9 +55,14 @@
       <a class="btn btn--hlavne" href="https://www.notino.sk/salony/fortisway/?fe_selectedIndustryID=00000000-0000-0000-0000-000000000006" data-rezervacia target="_blank" rel="noopener">Rezervovať termín</a>
       <a class="btn btn--obrys btn--obrys-biele" href="cennik.html">Cenník od 45 €</a>
     </div>
+    <button class="hero__video-btn" type="button" data-video-otvor="video-intro"><span aria-hidden="true">▶</span> Pozrite si štúdio · 1 min</button>
     <div class="hero__fakty"><span>5,0 ★ na Google</span><span>Parkovanie zadarmo</span><span>Aj večer</span></div>
   </div>
 </section>
+<dialog class="video-dialog" id="video-intro" aria-label="Video: štúdio FortisWay">
+  <button class="video-dialog__zavriet" type="button" data-video-zavri aria-label="Zavrieť video">×</button>
+  <video class="video-siroke" controls preload="none" poster="video/fortisway-intro.jpg" playsinline><source src="video/fortisway-intro.mp4" type="video/mp4"></video>
+</dialog>
 
 <section class="sekcia">
   <div class="wrap">
@@ -87,6 +92,7 @@
     <h3>Masáž tváre s ošetrením pleti</h3>
     <p>Masáž tváre, hlavy a šije s ošetrením pleti a červeným svetlom.</p>
     <div class="karta__pre"><strong>Pre vás, ak</strong> je pleť unavená a chcete, aby bolo vidieť, že ste si oddýchli.</div>
+    <div class="karta__tip">Prvýkrát odporúčam 90 min</div>
     <div class="karta__spodok">
       <span class="karta__cena">od 45 € <small>· 60 / 90 min</small></span>
       <span class="karta__viac">Viac →</span>
@@ -100,6 +106,7 @@
     <h3>Masáž hlavy, tváre a šije</h3>
     <p>Upokojujúca masáž, po ktorej hlava konečne prestane bežať.</p>
     <div class="karta__pre"><strong>Pre vás, ak</strong> ste v strese, neviete vypnúť hlavu a horšie zaspávate.</div>
+    <div class="karta__tip">Prvýkrát odporúčam 90 min</div>
     <div class="karta__spodok">
       <span class="karta__cena">od 45 € <small>· 60 / 90 min</small></span>
       <span class="karta__viac">Viac →</span>
@@ -113,6 +120,7 @@
     <h3>Regeneračná masáž s červeným svetlom</h3>
     <p>Masáž partií, kde cítite únavu, doplnená terapiou červeným svetlom.</p>
     <div class="karta__pre"><strong>Pre vás, ak</strong> ste vyčerpaní, prepracovaní alebo po športe potrebujete regeneráciu.</div>
+    <div class="karta__tip">Prvýkrát odporúčam 90 min</div>
     <div class="karta__spodok">
       <span class="karta__cena">od 45 € <small>· 60 / 90 min</small></span>
       <span class="karta__viac">Viac →</span>
@@ -165,7 +173,8 @@
         <li><div><strong>Masáž a vibrácie</strong><span>Podľa zvoleného zamerania, s ladičkami.</span></div></li>
         <li><div><strong>Pomalý návrat</strong><span>Chvíľa na čaj, nikam sa neponáhľate.</span></div></li>
       </ol>
-      <div class="tlacidla" style="margin-top:26px"><a class="btn btn--hlavne" href="https://www.notino.sk/salony/fortisway/?fe_selectedIndustryID=00000000-0000-0000-0000-000000000006" data-rezervacia target="_blank" rel="noopener">Rezervovať termín</a></div>
+      <p class="tip-90"><strong>Prvýkrát?</strong> Vyberte si 90 minút. Je to najčastejšia voľba a nič sa nemusí uponáhľať.</p>
+      <div class="tlacidla" style="margin-top:20px"><a class="btn btn--hlavne" href="https://www.notino.sk/salony/fortisway/?fe_selectedIndustryID=00000000-0000-0000-0000-000000000006" data-rezervacia target="_blank" rel="noopener">Rezervovať termín</a></div>
     </div>
   </div>
 </section>
@@ -180,27 +189,27 @@
   <p class="cennik-skupina__pozn">V cene každej masáže je aj:</p>
   <ul class="v-cene"><li>masáž</li><li>red light terapia</li><li>vibroakustická stimulácia (ladičky, frekvencie)</li></ul>
   <table class="cennik-tab">
-    <thead><tr><th>Procedúra</th><th class="cislo">60 min</th><th class="cislo">90 min</th><th class="cislo">Iná dĺžka</th><th></th></tr></thead>
+    <thead><tr><th>Procedúra</th><th class="cislo">60 min</th><th class="cislo odporucane">90 min <span class="stitok-90">odporúčam</span></th><th class="cislo">Iná dĺžka</th><th></th></tr></thead>
     <tbody>
       
 <tr>
   <td class="nazov"><a href="masaz-tvare.html">Masáž tváre s ošetrením pleti</a><small>Svieža pleť · Masáž tváre, hlavy a šije s ošetrením pleti a červeným svetlom.</small></td>
   <td class="cislo cena" data-l="60 min:">45 €</td>
-  <td class="cislo cena" data-l="90 min:">60 €</td>
+  <td class="cislo odporucane cena" data-l="90 min (odporúčam):">60 €</td>
   <td class="cislo cena-prazdna" data-l="">—</td>
   <td class="akcia"><a class="btn btn--zelene btn--maly" href="masaz-tvare.html#rezervacia">Rezervovať</a></td>
 </tr>
 <tr>
   <td class="nazov"><a href="masaz-hlavy-a-sije.html">Masáž hlavy, tváre a šije</a><small>Uvoľnenie stresu a lepší spánok · Upokojujúca masáž, po ktorej hlava konečne prestane bežať.</small></td>
   <td class="cislo cena" data-l="60 min:">45 €</td>
-  <td class="cislo cena" data-l="90 min:">60 €</td>
+  <td class="cislo odporucane cena" data-l="90 min (odporúčam):">60 €</td>
   <td class="cislo cena-prazdna" data-l="">—</td>
   <td class="akcia"><a class="btn btn--zelene btn--maly" href="masaz-hlavy-a-sije.html#rezervacia">Rezervovať</a></td>
 </tr>
 <tr>
   <td class="nazov"><a href="regeneracna-masaz.html">Regeneračná masáž s červeným svetlom</a><small>Vitalita · Masáž partií, kde cítite únavu, doplnená terapiou červeným svetlom.</small></td>
   <td class="cislo cena" data-l="60 min:">45 €</td>
-  <td class="cislo cena" data-l="90 min:">60 €</td>
+  <td class="cislo odporucane cena" data-l="90 min (odporúčam):">60 €</td>
   <td class="cislo cena-prazdna" data-l="">—</td>
   <td class="akcia"><a class="btn btn--zelene btn--maly" href="regeneracna-masaz.html#rezervacia">Rezervovať</a></td>
 </tr>
@@ -208,7 +217,7 @@
 <tr>
   <td class="nazov"><a href="maderoterapia.html">Maderoterapia tela a tváre</a><small>Lymfa a tvarovanie · Masáž drevenými valcami na celé telo a tvár. Na ťažké nohy a opuchy.</small></td>
   <td class="cislo cena-prazdna" data-l="60 min:">—</td>
-  <td class="cislo cena-prazdna" data-l="90 min:">—</td>
+  <td class="cislo odporucane cena-prazdna" data-l="90 min (odporúčam):">—</td>
   <td class="cislo cena" data-l="70 min:"><small class="dlzka">70 min</small> 45 €</td>
   <td class="akcia"><a class="btn btn--zelene btn--maly" href="maderoterapia.html#rezervacia">Rezervovať</a></td>
 </tr>
@@ -216,12 +225,13 @@
 <tr>
   <td class="nazov"><a href="celotelova-masaz.html">Celotelová masáž</a> <span class="stitok">Premium</span><small>Dve hodiny len pre vás: celé telo, red light terapia, vibrácie aj ošetrenie pleti.</small></td>
   <td class="cislo cena-prazdna" data-l="60 min:">—</td>
-  <td class="cislo cena-prazdna" data-l="90 min:">—</td>
+  <td class="cislo odporucane cena-prazdna" data-l="90 min (odporúčam):">—</td>
   <td class="cislo cena" data-l="120 min:"><small class="dlzka">120 min</small> 100 €</td>
   <td class="akcia"><a class="btn btn--zelene btn--maly" href="celotelova-masaz.html#rezervacia">Rezervovať</a></td>
 </tr>
     </tbody>
   </table>
+  <p class="tip-90"><strong>Neviete, akú dĺžku?</strong> Väčšina klientov si vyberá 90 minút. Je čas na úvodný rozhovor, svetlo aj dôkladnú masáž bez ponáhľania.</p>
 </div>
 
     <div class="stred"><a class="btn btn--obrys" href="cennik.html">Celý cenník, balíčky a red light →</a></div>
@@ -236,7 +246,7 @@
       <div class="vyhoda"><div class="vyhoda__ikona">🅿️</div><h3>Parkovanie zadarmo</h3><p>Vyhradené parkovisko priamo pred štúdiom na Širokej 24.</p></div>
       <div class="vyhoda"><div class="vyhoda__ikona">🌙</div><h3>Aj po práci</h3><p>Objednávam na konkrétny termín, aj vo večerných hodinách.</p></div>
       <div class="vyhoda"><div class="vyhoda__ikona">🎓</div><h3>Certifikovaná terapeutka</h3><p>Odborné vzdelanie a individuálny prístup pri každej návšteve.</p></div>
-      <div class="vyhoda"><div class="vyhoda__ikona">✨</div><h3>Svetlo + masáž + zvuk</h3><p>Kombinácia, ktorú v Nitre inde v jednej procedúre nenájdete.</p></div>
+      <div class="vyhoda"><div class="vyhoda__ikona">✨</div><h3>Svetlo + masáž + zvuk</h3><p>Masáž, červené svetlo a vibrácie ladičiek v jednej procedúre.</p></div>
       <div class="vyhoda"><div class="vyhoda__ikona">🕯</div><h3>Pokojné prostredie</h3><p>Tlmené svetlo, vôňa, drevo. Miesto, kde sa dá naozaj vypnúť.</p></div>
     </div>
   </div>
@@ -258,7 +268,7 @@
   <div class="wrap poukazka-banner">
     <div>
       <span class="nadtitul">Darček na Vianoce</span>
-      <h2>Darujte dve hodiny pokoja</h2>
+      <h2>Darujte čas len pre seba</h2>
       <p>Darčeková poukážka na ktorúkoľvek procedúru alebo na sumu. Elektronicky e-mailom, vytlačená na prevzatie v štúdiu alebo poštou.</p>
       <p><strong>Od 45 €.</strong> Obdarovaný si procedúru vyberie sám.</p>
       <div class="tlacidla"><a class="btn btn--hlavne" href="darcekove-poukazky.html">Objednať poukážku</a></div>
@@ -326,7 +336,7 @@
 <section class="sekcia">
   <div class="wrap">
     <div class="stred"><span class="nadtitul">Kým sa objednáte</span><h2>Časté otázky</h2></div>
-    <div class="faq"><details><summary>Akú procedúru si mám vybrať prvýkrát?</summary><p>Ak neviete, vyberte si 90 minút podľa toho, čo vás najviac trápi — stres, unavená pleť alebo únava tela. Na začiatku sa krátko porozprávame a procedúru prispôsobím.</p></details><details><summary>Čo si mám obliecť?</summary><p>Príďte v tom, v čom vám je pohodlne. Pri masáži tváre a hlavy zostávate oblečená. Pri celotelovej masáži sa vyzlečiete do spodnej bielizne a prikryjem vás — odhalená je len časť, na ktorej pracujem.</p></details><details><summary>Ako dlho to celé trvá?</summary><p>K času procedúry pripočítajte asi 10 minút na úvodný rozhovor a pomalý návrat na konci.</p></details><details><summary>Kde zaparkujem?</summary><p>Priamo pred štúdiom na Širokej 24 je vyhradené parkovisko zadarmo.</p></details><details><summary>Pre koho procedúra nie je vhodná?</summary><p>[DOPLNIŤ kontraindikácie — overiť odborne.] Ak si nie ste istá, zavolajte vopred na +421 904 788 001.</p></details></div>
+    <div class="faq"><details><summary>Akú procedúru si mám vybrať prvýkrát?</summary><p>Ak neviete, vyberte si 90 minút podľa toho, čo vás najviac trápi — stres, unavená pleť alebo únava tela. Na začiatku sa krátko porozprávame a procedúru prispôsobím.</p></details><details><summary>Čo si mám obliecť?</summary><p>Príďte v tom, v čom vám je pohodlne. Pri masáži tváre a hlavy zostávate oblečení. Pri celotelovej masáži sa vyzlečiete do spodnej bielizne a prikryjem vás — odhalená je len časť, na ktorej pracujem.</p></details><details><summary>Ako dlho to celé trvá?</summary><p>K času procedúry pripočítajte asi 10 minút na úvodný rozhovor a pomalý návrat na konci.</p></details><details><summary>Kde zaparkujem?</summary><p>Priamo pred štúdiom na Širokej 24 je vyhradené parkovisko zadarmo.</p></details><details><summary>Pre koho procedúra nie je vhodná?</summary><p>[DOPLNIŤ kontraindikácie — overiť odborne.] Ak si nie ste istí, zavolajte vopred na +421 904 788 001.</p></details></div>
   </div>
 </section>
 </main>
@@ -371,6 +381,6 @@
   <a class="btn btn--obrys" href="tel:+421904788001">☎ Zavolať</a>
   <a class="btn btn--hlavne" href="https://www.notino.sk/salony/fortisway/?fe_selectedIndustryID=00000000-0000-0000-0000-000000000006" data-rezervacia target="_blank" rel="noopener">Rezervovať termín</a>
 </div>
-<script src="app.js?v=927947cf" defer></script>
+<script src="app.js?v=defe549c" defer></script>
 </body>
 </html>
