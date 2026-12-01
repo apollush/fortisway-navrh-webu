@@ -461,3 +461,14 @@ a.hodnotenie:hover { box-shadow: var(--tien); }
 @media (max-width: 600px) { .posuvnik { grid-auto-columns: 85%; } .recenzie__hlava { align-items: flex-start; flex-direction: column; } .posuvnik__sipky { display: none; } }
 @media (prefers-reduced-motion: reduce) { .posuvnik { scroll-behavior: auto; } }
 .recenzie__hlava .hodnotenie { white-space: nowrap; font-size: .95rem; }
+
+/* šípky posúvača po stranách */
+.recenzie__hlava { display: block; }
+.posuvnik__obal { position: relative; }
+.posuvnik__sipka { position: absolute; top: 50%; transform: translateY(-60%); z-index: 2; box-shadow: 0 6px 20px rgba(60,35,10,.15); }
+.posuvnik__sipka--vlavo { left: -24px; }
+.posuvnik__sipka--vpravo { right: -24px; }
+.posuvnik__sipka:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 1260px) { .posuvnik__sipka--vlavo { left: -6px; } .posuvnik__sipka--vpravo { right: -6px; } }
+@media (max-width: 600px) { .posuvnik__sipka { display: grid; width: 40px; height: 40px; } .posuvnik__sipka--vlavo { left: -10px; } .posuvnik__sipka--vpravo { right: -10px; } }
+.menu { gap: 20px; }

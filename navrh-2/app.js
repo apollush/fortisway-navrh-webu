@@ -77,7 +77,7 @@ document.querySelectorAll('.hodnoty').forEach((skupina) => {
 // Posúvač recenzií: šípky, bodky, potiahnutie prstom (natívny scroll so snapom).
 document.querySelectorAll('.recenzie-sekcia').forEach((sek) => {
   const pas = sek.querySelector('.posuvnik');
-  const sipky = sek.querySelectorAll('[data-posun]');
+  const sipky = [sek.querySelector('[data-posun="-1"]'), sek.querySelector('[data-posun="1"]')];
   const body = sek.querySelector('.posuvnik__body');
   const karty = [...pas.children];
   const krok = () => karty[0].getBoundingClientRect().width + parseFloat(getComputedStyle(pas).columnGap || 20);
@@ -109,3 +109,14 @@ document.querySelectorAll('.recenzie-sekcia').forEach((sek) => {
   addEventListener('resize', () => { kresliBody(); aktualizuj(); });
   kresliBody(); aktualizuj();
 });
+
+// Odkaz z inej stránky (napr. /#recenzie): po načítaní posunie na sekciu,
+// aj keď sa medzitým načítali obrázky a video a stránka sa natiahla.
+if (location.hash.length > 1) {
+  const ciel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (ciel) {
+    const posun = () => ciel.scrollIntoView({ behavior: 'instant', block: 'start' });
+    posun();
+    addEventListener('load', posun);
+  }
+}
