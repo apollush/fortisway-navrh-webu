@@ -464,20 +464,25 @@ a.hodnotenie:hover { box-shadow: var(--tien); }
 @media (max-width: 600px) { .posuvnik__sipka { display: grid; width: 40px; height: 40px; } .posuvnik__sipka--vlavo { left: -10px; } .posuvnik__sipka--vpravo { right: -10px; } }
 .menu { gap: 20px; }
 
-/* Galéria (kompaktná) */
-.priestor__hlava { max-width: 680px; margin-bottom: 24px; }
+/* Galéria (mozaika) */
+.priestor__hlava { max-width: 680px; margin-bottom: 28px; }
 .priestor__hlava p { color: var(--text-2); }
-.galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-.galeria__polozka { position: relative; display: block; overflow: hidden; border-radius: 12px; cursor: zoom-in; background: var(--piesok); aspect-ratio: 1; }
-.galeria__polozka--skryta { display: none; }
+.galeria { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 17vw, 230px); grid-auto-flow: dense; gap: 12px; }
+.galeria__polozka { position: relative; display: block; overflow: hidden; border-radius: 14px; cursor: zoom-in; background: var(--piesok); }
 .galeria__polozka img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.galeria__polozka:hover img { transform: scale(1.05); }
+.galeria__polozka:hover img { transform: scale(1.04); }
 .galeria__polozka:focus-visible { outline: 3px solid var(--oranzova); outline-offset: 3px; }
+.galeria__polozka.velka { grid-column: span 2; grid-row: span 2; }
+.galeria__polozka.vysoka { grid-row: span 2; }
+.galeria__polozka.siroka { grid-column: span 2; }
 .galeria__polozka--video { cursor: pointer; }
-.galeria__play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.18); }
-.galeria__play svg { width: 54px; height: 54px; padding: 16px 13px 16px 18px; border-radius: 50%; background: var(--oranzova); color: var(--text); }
-.galeria__viac { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(32,26,17,.55); color: #fff; font-weight: 600; font-size: 1.05rem; }
-@media (max-width: 800px) { .galeria { grid-template-columns: repeat(3, 1fr); gap: 8px; } .galeria__play svg { width: 44px; height: 44px; padding: 13px 10px 13px 15px; } }
+.galeria__play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; color: #fff; font-weight: 600; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.45)); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.galeria__play svg { width: 68px; height: 68px; padding: 20px 17px 20px 23px; border-radius: 50%; background: var(--oranzova); color: var(--text); }
+@media (max-width: 700px) {
+  .galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 8px; }
+  .galeria__polozka.velka, .galeria__polozka.siroka { grid-column: span 2; }
+  .galeria__polozka.velka { grid-row: span 2; }
+}
 @media (prefers-reduced-motion: reduce) { .galeria__polozka img { transition: none; } }
 
 /* Lightbox */
