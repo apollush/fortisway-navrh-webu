@@ -521,3 +521,154 @@ a.hodnotenie:hover { box-shadow: var(--tien); }
   .lightbox__sipka--vpravo { right: 8px; }
 }
 @media (max-width: 700px) { .lightbox__popis { padding: 0 20px; } }
+
+/* ═══ MOBIL: prehľadné a kompaktné sekcie ═══ */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .sekcia { padding: 52px 0; }
+  .wrap { padding: 0 18px; }
+  h2 { font-size: clamp(1.8rem, 8vw, 2.2rem); }
+  h3 { font-size: 1.3rem; }
+  .perex { font-size: 1rem; margin-bottom: 1.6em; }
+
+  /* hero */
+  .hero:not(.hero--maly) { min-height: calc(100svh - 68px); }
+  .hero__fakty { gap: 6px 16px; font-size: .88rem; }
+  .hero .tlacidla .btn { width: 100%; }
+  .hero--maly { min-height: 340px; }
+
+  /* výber procedúry: možnosti v dvoch stĺpcoch */
+  .vyber__hlava { margin-bottom: 18px; }
+  .vyber__moznosti { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .vyber__moznosti button { font-size: .88rem; line-height: 1.3; padding: 10px 12px; border-radius: 14px; text-align: left; min-height: 56px; }
+  .vyber__panel { gap: 14px; padding: 10px; border-radius: 18px; }
+  .vyber__panel img { aspect-ratio: 16/10; border-radius: 12px; }
+  .vyber__text h3 { font-size: 1.6rem; }
+  .vyber__cena { margin: .8em 0 1em; padding: 10px 14px; }
+
+  /* prehliadka */
+  .prehliadka { padding: 52px 0; }
+  .prehliadka__video { border-radius: 16px; }
+  .prehliadka__body { gap: 0; margin-top: 18px; }
+  .prehliadka__body li { padding: 10px 0; }
+
+  /* karty procedúr: kompaktný riadok s fotkou vľavo */
+  .karty { gap: 12px; }
+  .karta { display: grid; grid-template-columns: 108px 1fr; border-radius: 16px; }
+  .karta__foto { aspect-ratio: auto; height: 100%; min-height: 150px; }
+  .karta__telo { padding: 14px 14px 12px; }
+  .karta__program { font-size: .78rem; margin-bottom: .15em; letter-spacing: .06em; }
+  .karta h3 { font-size: 1.15rem; margin-bottom: .3em; }
+  .karta p { font-size: .9rem; line-height: 1.45; margin-bottom: .5em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .karta__pre, .karta__tip { display: none; }
+  .karta__spodok { padding-top: 8px; font-size: .9rem; }
+  .stitok { font-size: .7rem; padding: 2px 8px; }
+
+  /* tri prvky */
+  .prvky { gap: 10px; }
+  .prvok { padding: 16px 18px; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; }
+  .prvok__cislo { font-size: 1.8rem; line-height: 1; grid-row: span 2; }
+  .prvok h3 { margin-bottom: .2em; font-size: 1.15rem; }
+
+  /* galéria */
+  .galeria { grid-auto-rows: 120px; }
+
+  /* video „Čo vás čaká“: menšie, vedľa seba s krokmi nie, ale užšie */
+  .video-vertikal { max-width: 230px; }
+  .kroky { gap: 10px; }
+  .kroky li { grid-template-columns: 36px 1fr; gap: 12px; }
+  .kroky li::before { width: 36px; height: 36px; font-size: .9rem; }
+
+  /* ako sa rozhodnúť: 90 min naplno, 60 a Premium vedľa seba */
+  .dlzky { grid-template-columns: 1fr 1fr; gap: 22px 10px; }
+  .dlzka--odporucane { grid-column: 1 / -1; padding: 30px 20px 22px; }
+  .dlzka:not(.dlzka--odporucane) { padding: 24px 14px 16px; border-radius: 16px; align-self: stretch; }
+  .dlzka:not(.dlzka--odporucane) p, .dlzka:not(.dlzka--odporucane) ul { display: none; }
+  .dlzka:not(.dlzka--odporucane) h3 { font-size: 1.1rem; }
+  .dlzka:not(.dlzka--odporucane) .dlzka__cena { font-size: 2.1rem; }
+  .dlzka:not(.dlzka--odporucane) .dlzka__stuha { left: 14px; font-size: .75rem; }
+  .dlzka--premium .btn { padding: 10px 12px; font-size: .9rem; }
+  .dlzka__cena { font-size: 2.6rem; }
+
+  /* výhody: dva stĺpce, krátko */
+  .vyhody { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vyhoda { padding: 16px 14px; border-radius: 14px; }
+  .vyhoda h3 { font-size: 1rem; margin-bottom: .3em; }
+  .vyhoda p { font-size: .86rem; line-height: 1.45; }
+  .ikona { width: 24px; height: 24px; }
+
+  /* recenzie */
+  .recenzia { padding: 20px; }
+
+  /* poukážky */
+  .poukazka-banner { gap: 22px; }
+  .hodnoty { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .hodnota { padding: 20px 14px 14px; border-radius: 14px; }
+  .hodnota__nazov { font-size: 1.05rem; line-height: 1.25; }
+  .hodnota__cena { font-size: 1.6rem; }
+  .hodnota__popis { font-size: .84rem; line-height: 1.4; }
+  .hodnota__stitok { font-size: .7rem; left: 12px; }
+
+  /* rezervácia a formulár */
+  .rezervacia { gap: 16px; }
+  .rez-box { padding: 18px; }
+  .rez-moznost { padding: 12px 0; }
+  .rez-moznost a:not(.btn) { display: inline-block; padding: 10px 0; }
+  .formular .btn { justify-self: stretch; }
+
+  /* cenník */
+  .cennik-skupina { padding: 18px 16px; border-radius: 16px; }
+  .cennik-skupina__hlava h3 { font-size: 1.4rem; }
+  .v-cene { gap: 6px; }
+  .v-cene li { font-size: .82rem; padding: 5px 10px; }
+
+  /* podstránky procedúr */
+  .cenovka { padding: 20px; }
+  .dalsie { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dalsie a { padding: 12px; font-size: .92rem; line-height: 1.35; }
+  .zoznam li { padding: 6px 0 6px 28px; }
+
+  /* FAQ */
+  .faq summary { padding: 16px 18px; }
+
+  /* pätička: kompaktnejšie */
+  .paticka { padding: 44px 0 24px; }
+  .paticka__stlpce { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .paticka__stlpce > div:first-child { grid-column: 1 / -1; }
+  .paticka ul { gap: 4px; }
+  .paticka ul a { display: inline-block; padding: 6px 0; }
+
+  /* bodky posúvača: väčšia plocha na ťuknutie */
+  .posuvnik__body { gap: 0; }
+  .posuvnik__body button { box-sizing: content-box; padding: 12px 6px; background-clip: content-box; }
+}
+@media (max-width: 700px) {
+  .dlzka:not(.dlzka--odporucane) p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.4; margin-bottom: .8em; }
+  .dlzka--premium .btn { width: 100%; white-space: nowrap; padding: 10px 8px; font-size: .85rem; }
+}
+@media (max-width: 720px) {
+  .cennik-tab tr { grid-template-columns: auto auto 1fr; gap: 6px 14px; padding: 14px 0; align-items: center; }
+  .cennik-tab td.nazov small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.4; }
+  .cennik-tab td.cislo { font-size: 1.02rem; white-space: nowrap; }
+  .cennik-tab td.cislo::before { font-size: .8rem; }
+  .cennik-tab td.odporucane::before { content: "90 min:"; }
+  .cennik-tab .akcia { grid-column: 3; grid-row: 2; text-align: right; }
+  .cennik-tab .akcia .btn { width: auto; padding: 9px 16px; font-size: .88rem; }
+}
+@media (max-width: 860px) {
+  /* na podstránke procedúry je cena hneď pod úvodom */
+  .dva > .cenovka { order: -1; }
+}
+@media (max-width: 700px) {
+  .cenovka__riadok { gap: 12px; font-size: 1rem; }
+  .cenovka__riadok strong { white-space: nowrap; }
+  .cenovka__riadok:last-of-type span { font-size: .9rem; }
+  .hero--maly .tlacidla .btn { width: 100%; }
+  .fakty { gap: 8px; margin-bottom: 1.2em; }
+  .fakty span { font-size: .88rem; padding: 5px 12px; }
+}
+@media (max-width: 700px) {
+  .hodnota__stitok { left: 10px; right: auto; max-width: calc(100% - 20px); white-space: nowrap; font-size: .66rem; padding: 3px 9px; }
+  .poukazka-banner .tlacidla .btn { width: 100%; }
+}
+a[href^="tel:"] { white-space: nowrap; }
